@@ -1,0 +1,20 @@
+[package]
+name = "pantau-cctv-desktop"
+version = "1.26.0"
+edition = "2021"
+description = "PantauCCTV versi desktop (Rust + egui): katalog CCTV publik Indonesia — Beranda personal, status online/offline, putar via mpv/VLC/browser"
+license = "MIT"
+
+[dependencies]
+eframe = "0.29.1"
+egui = "0.29.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots", "cookies"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+open = "5"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
